@@ -13,7 +13,12 @@
 
 #include <stdlib.h>
 
-#include <private/interface/WindowInfo.h>
+#ifdef APP_VOS
+#	include <WindowInfo.h>
+		// src/vos: V\OS's SDK leaves the private headers out
+#else
+#	include <private/interface/WindowInfo.h>
+#endif
 
 
 BRect
