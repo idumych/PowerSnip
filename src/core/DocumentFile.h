@@ -31,6 +31,11 @@ std::string	SerializeDocument(const EditorDocument& document);
 bool		ParseDocument(const std::string& data, EditorDocument& document,
 				std::string* error = NULL);
 
+//!	One element as a line of the format (no newline), and back. Used for
+//	objects on the clipboard and the editor's tool settings too.
+std::string	SerializeElement(const Element& element);
+bool		ParseElement(const std::string& line, Element& element);
+
 extern const char* kDocumentMagic;
 
 

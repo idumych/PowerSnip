@@ -198,8 +198,8 @@ Hex(uint32_t value)
 // #pragma mark - elements
 
 
-static std::string
-ElementLine(const Element& e)
+std::string
+SerializeElement(const Element& e)
 {
 	std::string line = "type=" + std::string(kTypeNames[e.type]);
 	auto add = [&](const char* key, const std::string& value) {
@@ -249,7 +249,7 @@ ElementLine(const Element& e)
 }
 
 
-static bool
+bool
 ParseElement(const std::string& line, Element& e)
 {
 	std::map<std::string, std::string> values;
@@ -338,7 +338,7 @@ SerializeDocument(const EditorDocument& document)
 	out += "\ncounter-start " + Number(document.CounterStart()) + "\n";
 	out += "elements " + Number(document.Elements().size()) + "\n";
 	for (const Element& element : document.Elements())
-		out += ElementLine(element) + "\n";
+		out += SerializeElement(element) + "\n";
 	out += "end\n";
 	return out;
 }
