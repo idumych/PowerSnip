@@ -629,9 +629,17 @@ PowerSnipApp::_Deliver(int32 id, int32 destination, const char* signature)
 			break;
 
 		case kDestClipboard:
-			if (CopyBitmapToClipboard(bitmap) == B_OK)
+		{
+			status_t status = CopyBitmapToClipboard(bitmap);
+			if (status == B_OK)
 				_Notify("Copied", "The capture is on the clipboard.");
+			else if (status == B_BUFFER_OVERFLOW) {
+				_Notify("Too large for the clipboard", "This system's "
+					"clipboard only holds small images. Save the capture "
+					"instead.");
+			}
 			break;
+		}
 
 		case kDestPrint:
 		{

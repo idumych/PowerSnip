@@ -173,11 +173,42 @@ SaveDirectly(const BBitmap* bitmap, const BMessage& info, Settings& settings,
 }
 
 
+bool
+ClipboardFits(size_t bytes)
+{
+#ifdef APP_VOS
+	return bytes <= 32 * 1024;
+		// below BMessage's 40 KB pass-by-area limit, with room for the
+		// clipboard message's own fields
+#else
+	(void)bytes;
+	return true;
+#endif
+}
+
+
 status_t
 CopyBitmapToClipboard(const BBitmap* bitmap)
 {
 	if (bitmap == NULL || !bitmap->IsValid())
 		return B_BAD_VALUE;
+#ifdef APP_VOS
+	// PNG only: the archived bitmap alone is width * height * 4 bytes
+	BMallocIO png;
+	status_t status = TranslateBitmap(bitmap, &png, kFormatPNG, 0);
+	if (status != B_OK)
+		return status;
+	if (!ClipboardFits(png.BufferLength()))
+		return B_BUFFER_OVERFLOW;
+	if (!be_clipboard->Lock())
+		return B_ERROR;
+	be_clipboard->Clear();
+	be_clipboard->Data()->AddData("image/png", B_MIME_TYPE, png.Buffer(),
+		png.BufferLength());
+	status = be_clipboard->Commit();
+	be_clipboard->Unlock();
+	return status;
+#else
 	BMessage archive;
 	status_t status = bitmap->Archive(&archive);
 	if (status != B_OK)
@@ -195,6 +226,7 @@ CopyBitmapToClipboard(const BBitmap* bitmap)
 	status = be_clipboard->Commit();
 	be_clipboard->Unlock();
 	return status;
+#endif
 }
 
 

@@ -1088,6 +1088,10 @@ EditorWindow::_Copy(bool cut)
 		if (fDocument.IsSelected(e.id))
 			lines += psnip::SerializeElement(e) + "\n";
 	}
+	if (!ClipboardFits(lines.size())) {
+		ShowError("The selection is too large for this system's clipboard.");
+		return;
+	}
 	if (be_clipboard->Lock()) {
 		be_clipboard->Clear();
 		BMessage* clip = be_clipboard->Data();
@@ -1315,6 +1319,9 @@ EditorWindow::_CopyImage()
 	if (status == B_OK) {
 		fExported = true;
 		_SetStatusMessage("Copied to the clipboard");
+	} else if (status == B_BUFFER_OVERFLOW) {
+		ShowError("The image is too large for this system's clipboard, "
+			"which only holds small images. Save it instead.");
 	} else
 		ShowError("PowerSnip couldn't put the image on the clipboard.");
 }
