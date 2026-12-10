@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Copyright 2026, Ian Dumych, idumych@gmail.com. SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PowerSnip help</title>
+<style>
+body { font-family: sans-serif; max-width: 46em; margin: 2em auto; padding: 0 1em; line-height: 1.45; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #bbb; padding: .3em .6em; text-align: left; }
+kbd { border: 1px solid #999; border-radius: 3px; padding: 0 .3em; background: #f4f4f4; }
+</style>
+</head>
+<body>
+<h1>PowerSnip</h1>
+<p>PowerSnip captures a region, a window or the whole screen and sends it where you choose.</p>
+
+<h2>Starting a capture</h2>
+<table>
+<tr><th>Keys</th><th>Deskbar menu</th><th>What happens</th></tr>
+<tr><td><kbd>PrtScr</kbd></td><td>Capture region (or click the icon)</td><td>The screen freezes; drag a rectangle or click a window.</td></tr>
+<tr><td><kbd>Alt</kbd>+<kbd>PrtScr</kbd></td><td>Capture window</td><td>The active window (from the menu: pick one on the frozen screen).</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>PrtScr</kbd></td><td>Capture full screen</td><td>The whole screen.</td></tr>
+<tr><td><kbd>Shift</kbd>+<kbd>PrtScr</kbd></td><td>Capture last region</td><td>The same area as the last region capture.</td></tr>
+<tr><td></td><td>Capture window from list</td><td>Raises the window you pick, then captures it.</td></tr>
+</table>
+<p>The keys work once the keyboard filter is loaded: Preferences, Keyboard, <em>Restart input_server</em> (needed once after installing). While "Use the Print Screen key" is on, the system's Screenshot doesn't open on these keys.</p>
+
+<h2>On the frozen screen</h2>
+<table>
+<tr><td>Drag</td><td>Select a rectangle; letting go captures it.</td></tr>
+<tr><td>Click</td><td>Capture the window under the pointer (it is outlined in blue).</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move one pixel; with <kbd>Ctrl</kbd> ten.</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>Start a selection at the pointer; <kbd>Enter</kbd> again captures it.</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Capture the selection, or the window under the pointer.</td></tr>
+<tr><td><kbd>Z</kbd></td><td>Show or hide the magnifier.</td></tr>
+<tr><td><kbd>Esc</kbd>, secondary click</td><td>Cancel.</td></tr>
+</table>
+
+<h2>After a capture</h2>
+<p>A menu asks what to do: save with a file panel, save directly into the output folder, open it in the image editor, copy it to the clipboard, print it, or open it in another app that shows images. Preferences, Capture, <em>After a capture</em> skips the menu and always does one of them.</p>
+
+<h2>File names</h2>
+<p>The file name pattern can contain <code>${YYYY}</code>, <code>${YY}</code>, <code>${MM}</code>, <code>${DD}</code>, <code>${hh}</code>, <code>${mm}</code>, <code>${ss}</code>, <code>${title}</code> (window title), <code>${source}</code>, <code>${user}</code>, <code>${hostname}</code> and <code>${NUM}</code> (a counter). Write <code>$${</code> for a literal <code>${</code>.</p>
+
+<p>PowerSnip is inspired by Greenshot's workflow and written from scratch; it is not affiliated with the Greenshot project. MIT licence, copyright 2026 Ian Dumych.</p>
+</body>
+</html>

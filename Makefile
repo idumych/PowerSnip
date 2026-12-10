@@ -187,8 +187,12 @@ test: obj/tests/run-tests
 
 install: all
 	mkdir -p "$(INSTALL_DIR)"
+	@# rm first: copying over a running app or the filter input_server has
+	@# loaded rewrites their mapped code and crashes them
+	rm -f "$(INSTALL_DIR)/$(NAME)"
 	cp $(NAME) "$(INSTALL_DIR)/"
 	mkdir -p "$(INSTALL_DIR)/../add-ons/input_server/filters"
+	rm -f "$(INSTALL_DIR)/../add-ons/input_server/filters/$(FILTER)"
 	cp $(FILTER) "$(INSTALL_DIR)/../add-ons/input_server/filters/"
 	@if command -v mimeset >/dev/null 2>&1; then mimeset -f "$(INSTALL_DIR)/$(NAME)"; fi
 

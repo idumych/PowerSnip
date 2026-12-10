@@ -25,9 +25,9 @@ All `what` codes and field names are in `src/app/Protocol.h`.
 |---|---|---|
 | `kMsgCaptureRegion` | Deskbar item (left click, menu), filter (PrtScr), CLI → app | `ps:trigger` |
 | `kMsgCaptureLastRegion` | Deskbar menu, filter (Shift+PrtScr) → app | `ps:trigger` |
-| `kMsgCaptureWindow` | Deskbar menu, filter (Alt+PrtScr) → app | `ps:token` (a window from the list) or none (the active window) |
+| `kMsgCaptureWindow` | Deskbar "Capture window from list", filter (Alt+PrtScr) → app | `ps:token` (a window from the list) or none (the active window) |
 | `kMsgCaptureScreen` | Deskbar menu, filter (Ctrl+PrtScr) → app | `ps:trigger` |
-| `kMsgOpenClipboard`, `kMsgOpenFile`, `kMsgOpenLastLocation`, `kMsgShowPreferences`, `kMsgShowHelp`, `B_ABOUT_REQUESTED`, `B_QUIT_REQUESTED` | Deskbar menu → app | `refs` for `kMsgOpenFile` from a file panel |
+| `kMsgOpenClipboard` (→ `EditorWindow::OpenClipboard()`), `kMsgOpenFile` (→ a file panel, then `EditorWindow::OpenFile()`), `kMsgOpenLastLocation`, `kMsgShowPreferences`, `kMsgShowHelp`, `B_ABOUT_REQUESTED`, `B_QUIT_REQUESTED` | Deskbar menu → app | `refs` for `kMsgOpenFile` from a file panel |
 | `kMsgSetSetting` | Deskbar "Quick preferences" → app | `ps:name` (a `psnip::kKey*`), `ps:value` (bool or int32) |
 | `kMsgSettingsChanged` | app → its open windows | none |
 | `kMsgGrab` | app → itself, after the capture delay | the original request |
@@ -36,11 +36,13 @@ All `what` codes and field names are in `src/app/Protocol.h`.
 
 Command-line equivalents (`powersnip --region`, `--window`, `--screen`,
 `--last-region`, `--clipboard`, `--preferences`) go through `ArgvReceived`
-into the same messages.
+into the same messages; `--edit FILE…` (paths relative to the caller's
+`cwd`) and files dropped on the app (`RefsReceived`) open in the editor
+with `EditorWindow::OpenFile()`.
 
 ## A capture, step by step
 
-1. A command arrives. Captures started from the Deskbar menu wait 200 ms so
+1. A command arrives. Captures started from the Deskbar menu wait 250 ms so
    the menu has closed; every capture then waits the "delay" setting
    (`kMsgGrab` through a `BMessageRunner`, so the app keeps running).
 2. The app takes the picture: `BScreen::GetBitmap()` of the whole screen,
@@ -53,8 +55,11 @@ into the same messages.
    anything lying over a window.
 4. The cropped `BBitmap` plus a **capture info** `BMessage` (`kInfoSource`,
    `kInfoTitle`, `kInfoFrame`, `kInfoWhen`, `kInfoToken`) go to the
-   after-capture step: the destination menu at the pointer, or straight to
-   the destination chosen in the settings.
+   after-capture step: the destination menu at the pointer (run by
+   `BPopUpMenu::Go()` in a thread of its own, the answer comes back as
+   `kMsgDestination`), or straight to the destination chosen in the
+   settings. "Save directly" and "Copy to clipboard" confirm with a
+   `BNotification`.
 
 ## Hand-off to the editor
 
@@ -132,6 +137,14 @@ is no shadow option.
 
 `B_USER_SETTINGS_DIRECTORY/PowerSnip/settings`: a flattened `BMessage` with
 the `psnip::kKey*` fields (`src/core/Settings.h`). Window frames are in
-`…/PowerSnip/windows`. The marker file `…/PowerSnip/deskbar_removed` records
-that the user removed the Deskbar item; otherwise the app puts it back at
-every launch (a package update can drop it).
+`…/PowerSnip/windows`.
+
+## The Deskbar item across launches and updates
+
+The app adds the item at every launch unless Deskbar has it already, so a
+package update that drops it gets it back the next time PowerSnip starts.
+Deskbar remembers items added by `entry_ref` across reboots and loads them
+from the app binary, which stays at `/boot/system/apps/PowerSnip`. "Quit" in
+the item's menu quits the app and removes the item, like quitting Greenshot
+removes its tray icon; starting PowerSnip again (or pressing PrtScr) puts it
+back.

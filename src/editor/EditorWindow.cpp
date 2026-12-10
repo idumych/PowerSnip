@@ -9,6 +9,7 @@
 #include "EditorWindow.h"
 
 #include <Bitmap.h>
+#include <Entry.h>
 #include <LayoutBuilder.h>
 #include <ScrollView.h>
 #include <View.h>
@@ -57,4 +58,17 @@ EditorWindow::EditorWindow(BBitmap* capture, const BMessage& captureInfo)
 EditorWindow::~EditorWindow()
 {
 	delete fCapture;
+}
+
+
+status_t
+EditorWindow::OpenFile(const entry_ref& ref)
+{
+	return B_UNSUPPORTED;
+}
+
+
+void
+EditorWindow::OpenClipboard()
+{
 }

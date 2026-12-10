@@ -22,6 +22,7 @@
 #include <Window.h>
 
 class BBitmap;
+struct entry_ref;
 
 
 class EditorWindow : public BWindow {
@@ -29,6 +30,12 @@ public:
 								EditorWindow(BBitmap* capture,
 									const BMessage& captureInfo);
 	virtual						~EditorWindow();
+
+	// Opens an image file (any Translation Kit format, or an editable
+	// .powersnip document) in a new editor; shows an alert on failure.
+	static	status_t			OpenFile(const entry_ref& ref);
+	// Opens the image on the clipboard in a new editor.
+	static	void				OpenClipboard();
 
 private:
 			BBitmap*			fCapture;
