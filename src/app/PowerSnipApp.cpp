@@ -634,9 +634,8 @@ PowerSnipApp::_Deliver(int32 id, int32 destination, const char* signature)
 			if (status == B_OK)
 				_Notify("Copied", "The capture is on the clipboard.");
 			else if (status == B_BUFFER_OVERFLOW) {
-				_Notify("Too large for the clipboard", "This system's "
-					"clipboard only holds small images. Save the capture "
-					"instead.");
+				_Notify("Too large for the clipboard",
+					"Only small images fit on this system's clipboard.");
 			}
 			break;
 		}
