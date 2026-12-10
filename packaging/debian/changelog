@@ -1,0 +1,6 @@
+powersnip (0.1.1-1) unstable; urgency=medium
+
+  * First release for VitruvianOS, a BeOS-like OS based on Linux.
+  * The window list leaves out Deskbar and PowerSnip's own windows.
+
+ -- Ian Dumych <idumych@gmail.com>  Thu, 10 Dec 2026 12:00:00 -0800

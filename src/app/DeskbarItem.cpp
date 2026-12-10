@@ -32,6 +32,13 @@ using namespace psnip;
 
 namespace {
 
+// PowerSnipFilter's window hotkey: Linux takes Alt+PrtScr (SysRq) on V\OS
+#ifdef APP_VOS
+const char* const kWindowKeys = "Super+PrtScr";
+#else
+const char* const kWindowKeys = "Alt+PrtScr";
+#endif
+
 enum {
 	kMsgQuitApp = 'PSqt',
 	kMsgAbout = 'PSab',
@@ -191,8 +198,13 @@ status_t
 PowerSnipReplicant::Archive(BMessage* archive, bool deep) const
 {
 	status_t status = BView::Archive(archive, deep);
+#ifndef APP_VOS
+	// Haiku loads the class from the app. On V\OS it lives in the
+	// PowerSnipDeskbar add-on, which Deskbar has loaded already; a signature
+	// here would make instantiate_object() insist on an image carrying it.
 	if (status == B_OK)
 		status = archive->AddString("add_on", kAppSignature);
+#endif
 	if (status == B_OK)
 		status = archive->AddString("class", "PowerSnipReplicant");
 	return status;
@@ -265,7 +277,7 @@ PowerSnipReplicant::_BuildMenu()
 	last->SetEnabled(haveLast);
 	menu->AddItem(last);
 	menu->AddItem(new HotkeyItem("Capture window",
-		Command(kMsgCaptureRegion), "Alt+PrtScr"));
+		Command(kMsgCaptureRegion), kWindowKeys));
 		// as in Greenshot, from the menu this picks the window on the
 		// frozen screen (the active window would be Deskbar)
 	menu->AddItem(new HotkeyItem("Capture full screen",
@@ -415,6 +427,21 @@ InstallDeskbarItem()
 		return B_OK;
 	entry_ref ref;
 	status_t status = be_roster->FindApp(kAppSignature, &ref);
+#ifdef APP_VOS
+	// Deskbar on V\OS can't load an item from the app (glibc won't dlopen a
+	// PIE executable): it comes from the add-on beside the app's folder,
+	// <apps>/../add-ons/PowerSnip/PowerSnipDeskbar.
+	if (status == B_OK) {
+		BPath path(&ref);
+		status = path.GetParent(&path);
+		if (status == B_OK)
+			status = path.GetParent(&path);
+		if (status == B_OK)
+			status = path.Append("add-ons/PowerSnip/PowerSnipDeskbar");
+		if (status == B_OK)
+			status = get_ref_for_path(path.Path(), &ref);
+	}
+#endif
 	if (status == B_OK)
 		status = deskbar.AddItem(&ref);
 	return status;

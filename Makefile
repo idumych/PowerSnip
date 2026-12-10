@@ -1,11 +1,14 @@
 # Copyright 2026, Ian Dumych, idumych@gmail.com.
 # SPDX-License-Identifier: MIT
 #
-# PowerSnip, from the beos-app-platforms Makefile template. Only Haiku/Renku
-# ships for now (capture needs app_server; see README); the V\OS and Cosmoe
-# branches are the template's, kept for the portable parts.
+# PowerSnip, from the beos-app-platforms Makefile template. Haiku/Renku and
+# VitruvianOS ship; the Cosmoe branch is the template's, kept for the portable
+# parts (capture needs app_server; see README).
 #
-#   make          -> ./PowerSnip and ./PowerSnipFilter (input_server add-on)
+#   make          -> ./PowerSnip and ./PowerSnipFilter (input_server add-on);
+#                    on V\OS also ./PowerSnipDeskbar (the Deskbar item, which
+#                    Deskbar there can't load from the app: glibc won't
+#                    dlopen a PIE executable)
 #   make test     -> host-side unit tests (any OS, no BeAPI needed)
 #   make install  -> copies the app to your apps folder
 #
@@ -42,7 +45,7 @@ RSRC_DEPS := data/PowerSnip.rdef data/icon.rdef
 
 # Header dirs for V\OS builds only, e.g. src/vos with a copy of V\OS's private
 # AboutWindow.h (references/vitruvianos.md § About window). V\OS builds define APP_VOS.
-VOS_INCLUDES :=
+VOS_INCLUDES := src/vos
 
 override CXXFLAGS += $(addprefix -I,$(INCLUDES))
 
@@ -122,9 +125,15 @@ endif
 
 OBJS := $(patsubst %.cpp,obj/%.o,$(SRCS))
 FILTER_OBJS := $(patsubst %.cpp,obj/%.o,$(FILTER_SRCS))
+# V\OS: the Deskbar item as an add-on library of its own
+DESKBAR      := PowerSnipDeskbar
+DESKBAR_OBJS := $(patsubst %.cpp,obj/%.o,$(CORE_SRCS) src/app/DeskbarItem.cpp \
+                src/app/WindowList.cpp)
 
 ifeq ($(PLATFORM),Haiku)
 all: check-platform $(NAME) $(FILTER)
+else ifeq ($(PLATFORM),VitruvianOS)
+all: check-platform $(NAME) $(FILTER) $(DESKBAR)
 else
 all: check-platform $(NAME)
 endif
@@ -134,11 +143,25 @@ $(RDEF): $(RSRC_DEPS)
 	cat $(RSRC_DEPS) > $@
 
 # The input_server filter add-on: a shared object exporting
-# instantiate_input_filter(). Only on Haiku.
+# instantiate_input_filter(). Haiku and V\OS.
 obj/src/filter/%.o: override CXXFLAGS += -fPIC
+# BInputServerFilter itself is in input_server, which exports it (on V\OS
+# too), so its symbols stay undefined here.
+ifeq ($(PLATFORM),VitruvianOS)
+  ADDON_LIBS := -lbe -lroot
+else
+  ADDON_LIBS := -lbe
+endif
 $(FILTER): $(FILTER_OBJS)
-	$(CXX) -shared $(LDFLAGS) $(FILTER_OBJS) -o $@ -lbe
+	$(CXX) -shared $(LDFLAGS) $(FILTER_OBJS) -o $@ $(ADDON_LIBS)
 	@if command -v mimeset >/dev/null 2>&1; then mimeset -f $@; fi
+
+# V\OS: the Deskbar item, exporting instantiate_deskbar_item() (the app's
+# objects are -fPIC there). --no-undefined: a missing symbol fails the build
+# instead of crashing Deskbar.
+$(DESKBAR): $(DESKBAR_OBJS)
+	$(CXX) -shared $(LDFLAGS) $(DESKBAR_OBJS) -o $@ -Wl,--no-undefined \
+		$(ADDON_LIBS)
 
 check-platform:
 ifeq ($(PLATFORM),none)
@@ -194,9 +217,14 @@ install: all
 	mkdir -p "$(INSTALL_DIR)/../add-ons/input_server/filters"
 	rm -f "$(INSTALL_DIR)/../add-ons/input_server/filters/$(FILTER)"
 	cp $(FILTER) "$(INSTALL_DIR)/../add-ons/input_server/filters/"
+ifeq ($(PLATFORM),VitruvianOS)
+	mkdir -p "$(INSTALL_DIR)/../add-ons/PowerSnip"
+	rm -f "$(INSTALL_DIR)/../add-ons/PowerSnip/$(DESKBAR)"
+	cp $(DESKBAR) "$(INSTALL_DIR)/../add-ons/PowerSnip/"
+endif
 	@if command -v mimeset >/dev/null 2>&1; then mimeset -f "$(INSTALL_DIR)/$(NAME)"; fi
 
 clean:
-	rm -rf obj $(NAME) $(FILTER)
+	rm -rf obj $(NAME) $(FILTER) $(DESKBAR)
 
 .PHONY: all check-platform test install clean deb hpkg

@@ -4,7 +4,8 @@
 ![PowerSnip: snip the screen, mark it up. Screenshots of its preferences, Deskbar menu, region selection with the magnifier, and the image editor with annotations and pixelated text](docs/hero.png)
 
 **Snip part of the screen and mark it up**, natively on
-[Renku OS](https://github.com/RenkuOS/Source) and Haiku.
+[Renku OS](https://github.com/RenkuOS/Source) and Haiku, and on
+[VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux.
 
 PowerSnip is a screenshot tool written against the BeAPI. You capture a region,
 a window or the whole screen from a Deskbar icon or the Print Screen key. Then
@@ -76,7 +77,7 @@ once in the preferences:
 
 ## Screenshots
 
-All taken on Renku OS in a VM.
+Taken on Renku OS in a VM, and the last two on VitruvianOS 0.6.3 (with the Power Theme look).
 
 | | |
 |---|---|
@@ -90,6 +91,8 @@ All taken on Renku OS in a VM.
 | **Hiding secrets** with pixelate and blur | **The property bar** of the text tool |
 | ![Hovering a window during a region capture highlights it; a click takes the whole window](docs/screenshots/window-snap.png) | ![A capture opened straight in the editor and annotated](docs/screenshots/capture-in-editor.png) |
 | **Window snapping**: click to take a whole window | **From capture to editor** in one step |
+| ![PowerSnip selecting a region on VitruvianOS](docs/screenshots/vos-region.png) | ![PowerSnip's editor on VitruvianOS](docs/screenshots/vos-editor.png) |
+| **On VitruvianOS**: selecting a region | **On VitruvianOS**: the editor |
 
 ## Status
 
@@ -103,6 +106,7 @@ All taken on Renku OS in a VM.
 | After-capture destinations | Work on Renku: save as, save directly, clipboard, open in the editor, open in another app |
 | Preferences window | Works on Renku |
 | `.hpkg` package | Builds and installs on Renku; not yet tested on Haiku R1/beta6 |
+| `.deb` packages for VitruvianOS | Built in CI for amd64 and arm64, installed and tested on VitruvianOS 0.6.3 |
 | Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
 
 **Known limits:** printing hasn't been tested yet (no printer in the test
@@ -123,7 +127,8 @@ extension.
 |---|---|
 | Renku OS x86_64 | The target; tested in a VM as it's built |
 | Haiku R1/beta6 x86_64 | Target, with the same `.hpkg` |
-| VitruvianOS, Linux (through Hokku) | Later. Capturing needs its own code on each system: grabbing the screen, listing windows, a global hotkey. The editor and `src/core/` are portable already. |
+| VitruvianOS 0.6, amd64 and arm64 | Works, from `.deb` packages. Tested on 0.6.3: amd64 fully in QEMU/KVM; arm64 (emulated) for install, capture, Print Screen, the Deskbar menu and About. See [VitruvianOS](#on-vitruvianos) for the differences |
+| Linux (through Hokku) | Later. Capturing needs its own code there: grabbing the screen, listing windows, a global hotkey. The editor and `src/core/` are portable already. |
 
 ## Using it
 
@@ -146,6 +151,23 @@ extension.
 - From a Terminal: `PowerSnip --region`, `--window`, `--screen`,
   `--last-region`, `--clipboard`, or `--edit FILE…` to open pictures in the
   editor.
+
+### On VitruvianOS
+
+Install the package for your machine:
+
+    sudo apt install ./powersnip_0.1.1-1_amd64.deb    # or _arm64.deb
+
+The keyboard filter is active straight away, with no restart. Three things
+differ from Renku and Haiku:
+
+- **Super+PrtScr** captures the active window. Linux's "magic SysRq" handler
+  takes Alt+PrtScr before PowerSnip can see it.
+- **The clipboard only takes small pictures**, up to about 38 KB as PNG. That's
+  a bug in VitruvianOS 0.6.3: any message over 40 KB sent to another program
+  crashes its registrar. A bigger capture offers **Save as…** instead.
+- The Deskbar icon comes from a small separate add-on,
+  `/system/add-ons/PowerSnip/PowerSnipDeskbar`.
 
 ## Building
 

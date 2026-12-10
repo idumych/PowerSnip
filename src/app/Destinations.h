@@ -43,7 +43,15 @@ BPath OutputFolder(const psnip::Settings& settings);
 // Puts the image on the clipboard as an archived BBitmap under
 // "image/bitmap" (what Screenshot writes and ShowImage reads) and as PNG
 // data under "image/png".
+// On VitruvianOS only the PNG goes there, and only when it fits
+// (ClipboardFits()); otherwise it returns B_BUFFER_OVERFLOW and leaves the
+// clipboard alone.
 status_t CopyBitmapToClipboard(const BBitmap* bitmap);
+
+// Whether a clipboard commit of about this many bytes is safe. Always on
+// Haiku. VitruvianOS 0.6's registrar crashes on a commit that BMessage
+// sends through an area (over 40 KB), and the session loses its app roster.
+bool ClipboardFits(size_t bytes);
 
 // The image on the clipboard, or NULL. The caller owns the result.
 BBitmap* BitmapFromClipboard();

@@ -299,9 +299,18 @@ void
 PreferencesWindow::_UpdateFilterStatus()
 {
 	bool loaded = IsFilterLoaded();
+#ifdef APP_VOS
+	// input_server on V\OS loads a newly installed filter by itself, and
+	// restarting it mid-session strands the pointer: no restart button.
+	fFilterStatus->SetText(loaded ? "The keyboard filter is active."
+		: "The keyboard filter is not loaded.");
+	if (!fRestart->IsHidden(fRestart))
+		fRestart->Hide();
+#else
 	fFilterStatus->SetText(loaded ? "The keyboard filter is active."
 		: "The keyboard filter loads when input_server restarts.");
 	fRestart->SetEnabled(!loaded);
+#endif
 }
 
 

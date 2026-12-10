@@ -10,7 +10,7 @@ resource app_version {
 	major  = 0,
 	middle = 1,
 	minor  = 1,
-	variety = B_APPV_DEVELOPMENT,
+	variety = B_APPV_FINAL,
 	internal = 0,
 	short_info = "PowerSnip",
 	long_info = "PowerSnip 0.1.1, a screenshot tool. Copyright 2026, Ian Dumych. MIT licence."
