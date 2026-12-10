@@ -17,5 +17,6 @@ resource app_version {
 };
 
 resource file_types message {
-	"types" = "image"
+	"types" = "image",
+	"types" = "application/x-vnd.idumych-PowerSnip-document"
 };
