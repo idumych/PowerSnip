@@ -12,8 +12,8 @@ you choose what happens to the picture: save it, copy it, print it, open it in
 another app, or mark it up in PowerSnip's own editor with arrows, text, numbered
 steps, highlights and pixelated secrets.
 
-> **Work in progress.** The first version is being written now. See [Status](#status)
-> for what already works; there is no release yet.
+> **Almost ready.** The first version works on Renku OS; it hasn't been released yet. See [Status](#status)
+> for what has been tested.
 
 ## Where it comes from
 
@@ -33,7 +33,7 @@ project**. It looks and behaves like a Haiku app, following the
 
 ## Features
 
-What the first version does. [Status](#status) says which parts work already.
+What the first version does.
 
 **Capturing**
 - **A region:** drag a rectangle on a frozen picture of the screen, with a
@@ -87,23 +87,28 @@ All taken on Renku OS in a VM.
 | **Marking it up**: steps, boxes, arrows, speech bubbles | **Highlighting** a line and an area |
 | ![The editor hiding text with pixelate and blur](docs/screenshots/editor-obfuscate.png) | ![The text tool's property bar: font, size, style, alignment, colours, border, shadow](docs/screenshots/editor-tools.png) |
 | **Hiding secrets** with pixelate and blur | **The property bar** of the text tool |
+| ![Hovering a window during a region capture highlights it; a click takes the whole window](docs/screenshots/window-snap.png) | ![A capture opened straight in the editor and annotated](docs/screenshots/capture-in-editor.png) |
+| **Window snapping**: click to take a whole window | **From capture to editor** in one step |
 
 ## Status
 
 | Part | State |
 |---|---|
 | Portable core: settings, file-name patterns, region maths, undo, the editor's document model and `.powersnip` format | Done. 25 unit tests pass on the host (`make test`), also under ASan and UBSan |
-| Image editor | Works on Renku: every tool, undo, the picture operations, saving and the clipboard tested in a VM, saved files checked pixel by pixel. Printing and dropping files on the window not tested yet |
-| Deskbar icon and its menu | Works on Renku: left click captures a region; the menu, window list and quick preferences work |
-| Print Screen keys (an input_server filter, `src/filter/`) | Works on Renku: PrtScr opens PowerSnip, not the system Screenshot; with the setting off, PrtScr goes back to Screenshot |
-| Region capture | Works on Renku: a saved region matches the screen pixel for pixel |
-| Active-window and full-screen capture | Work on Renku |
-| Last region, window from the list, window snapping | Being tested |
-| After-capture destinations | Save directly and Copy to clipboard tested; the others being tested |
-| Preferences window | Works on Renku: changes apply at once and are saved |
-| Capture straight into the editor | Being tested now that the two halves are merged |
-| `.hpkg` package | Next |
+| Image editor | Works on Renku: every tool, undo, the picture operations, saving and the clipboard tested, saved files checked pixel by pixel |
+| Deskbar icon and its menu | Works on Renku, and survives a Deskbar restart |
+| Print Screen keys (an input_server filter, `src/filter/`) | Works on Renku. PrtScr opens PowerSnip (starting it if needed), not the system Screenshot; with the setting off, PrtScr goes back to Screenshot |
+| Region, window, window-from-list, full-screen and last-region capture | Work on Renku. A saved region matches the screen pixel for pixel |
+| After-capture destinations | Work on Renku: save as, save directly, clipboard, open in the editor, open in another app |
+| Preferences window | Works on Renku |
+| `.hpkg` package | Builds and installs on Renku; not yet tested on Haiku R1/beta6 |
 | Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
+
+**Known limits:** printing hasn't been tested yet (no printer in the test
+machine); only the main screen is captured on a multi-monitor setup; a
+window captured as JPEG shows black beside its tab, where PNG is
+transparent; and the input_server filter needs input_server restarted once
+after installing (Preferences has a button for it).
 
 **Where the editor differs from Greenshot's**, for now: effects use fixed
 settings (Greenshot asks in a dialog) and change only the picture, not the
