@@ -12,8 +12,9 @@ you choose what happens to the picture: save it, copy it, print it, open it in
 another app, or mark it up in PowerSnip's own editor with arrows, text, numbered
 steps, highlights and pixelated secrets.
 
-> **Almost ready.** The first version works on Renku OS; it hasn't been released yet. See [Status](#status)
-> for what has been tested.
+> **[Download PowerSnip 0.1.0](https://github.com/idumych/PowerSnip/releases/tag/v0.1.0)** for Renku OS and Haiku (x86_64).
+> Install it with `pkgman install ./powersnip-0.1.0-1-x86_64.hpkg`, then restart input_server once
+> (PowerSnip's Preferences has a button) so the Print Screen keys work. [Status](#status) says what has been tested.
 
 ## Where it comes from
 
