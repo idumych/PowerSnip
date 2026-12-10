@@ -23,9 +23,6 @@ static const char* const kAppName = "PowerSnip";
 // Folder in B_USER_SETTINGS_DIRECTORY and the settings file in it
 static const char* const kSettingsFolder = "PowerSnip";
 static const char* const kSettingsFile = "settings";
-// Marker file in kSettingsFolder: the user removed the Deskbar item, so
-// don't put it back at the next launch.
-static const char* const kDeskbarRemovedFile = "deskbar_removed";
 // Name of the replicant in Deskbar (BDeskbar::HasItem/RemoveItem)
 static const char* const kDeskbarItemName = "PowerSnip";
 
@@ -44,7 +41,8 @@ enum {
 	kMsgShowPreferences		= 'PSpf',
 	kMsgShowHelp			= 'PShp',
 	kMsgSetSetting			= 'PSss',	// kFieldName + kFieldValue (a bool or
-										// int32, the type of the setting)
+										// int32, the type of the setting), or
+										// kFieldSettings: all of them
 	kMsgSettingsChanged		= 'PSsc',	// app -> its windows, after a change
 
 	// Internal steps of a capture (app only)
@@ -67,6 +65,7 @@ enum {
 #define kFieldDestination	"ps:destination"	// int32, a Destination
 #define kFieldSignature		"ps:signature"		// string, an app signature
 #define kFieldCaptureId		"ps:capture"		// int32, which pending capture
+#define kFieldSettings		"ps:settings"		// BMessage, SettingsToMessage()
 
 
 // What to do with a capture (the "after capture" menu)
