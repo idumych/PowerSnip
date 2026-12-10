@@ -30,6 +30,21 @@ if [ -f "$ATTRS" ] && [ -s "$APP" ] \
 	rm -rf "$_tmp"
 fi
 
+# input_server loads a filter that is created in its folder, but not one
+# renamed into place, which is how dpkg installs files. Write the filter
+# anew under its own name so a running input_server picks it up now
+# (removing it first unloads an older one).
+FILTER=/system/add-ons/input_server/filters/PowerSnipFilter
+if [ -s "$FILTER" ]; then
+	_tmp=$(mktemp)
+	if cp "$FILTER" "$_tmp"; then
+		rm -f "$FILTER"
+		sleep 1
+		cp "$_tmp" "$FILTER" && chmod 0755 "$FILTER"
+	fi
+	rm -f "$_tmp"
+fi
+
 # Let the registrar learn the signature and file types now, if it runs.
 if command -v mimeset >/dev/null 2>&1; then
 	timeout 20 mimeset -f "$APP" >/dev/null 2>&1 || true
