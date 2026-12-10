@@ -41,6 +41,21 @@
 static const int32 kPrintKey = 0x0e;	// B_PRINT_KEY
 static const int32 kSysReqKey = 0x7e;	// Alt+PrtScr on PS/2
 
+// Alt+PrtScr captures a window, Ctrl+PrtScr the screen, as the menus say.
+// Haiku's keymap makes Alt the Command key. V\OS's makes Ctrl the Command
+// key, Alt the Control key and Super the Option key, and there Linux's
+// magic SysRq handler takes Alt+PrtScr before input_server sees it, so
+// Super+PrtScr captures a window (Alt+PrtScr too, where SysRq is off).
+#ifdef APP_VOS
+static const int32 kWindowModifier = B_OPTION_KEY;
+static const int32 kWindowModifier2 = B_CONTROL_KEY;
+static const int32 kScreenModifier = B_COMMAND_KEY;
+#else
+static const int32 kWindowModifier = B_COMMAND_KEY;
+static const int32 kWindowModifier2 = B_COMMAND_KEY;
+static const int32 kScreenModifier = B_CONTROL_KEY;
+#endif
+
 
 class PowerSnipFilter : public BInputServerFilter {
 public:
@@ -140,9 +155,9 @@ PowerSnipFilter::Filter(BMessage* message, BList* /*outList*/)
 	uint32 what;
 	if (modifiers == 0 && key == kPrintKey)
 		what = kMsgCaptureRegion;
-	else if (modifiers == B_COMMAND_KEY)
+	else if (modifiers == kWindowModifier || modifiers == kWindowModifier2)
 		what = kMsgCaptureWindow;
-	else if (modifiers == B_CONTROL_KEY)
+	else if (modifiers == kScreenModifier)
 		what = kMsgCaptureScreen;
 	else if (modifiers == B_SHIFT_KEY)
 		what = kMsgCaptureLastRegion;
