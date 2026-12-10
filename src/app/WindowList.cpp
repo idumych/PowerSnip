@@ -15,6 +15,11 @@
 
 #include <private/interface/WindowInfo.h>
 
+#include "Protocol.h"
+
+
+static const char* const kDeskbarSignature = "application/x-vnd.Be-TSKB";
+
 
 BRect
 WindowEntry::DecoratedFrame() const
@@ -57,8 +62,9 @@ FillEntry(int32 token, WindowEntry& entry, bool onlyCapturable)
 }
 
 
-status_t
-GetWindowList(std::vector<WindowEntry>& windows, team_id excludeTeam)
+static status_t
+CollectWindows(std::vector<WindowEntry>& windows, const team_id* exclude,
+	int excludeCount)
 {
 	windows.clear();
 	int32* tokens = NULL;
@@ -69,11 +75,38 @@ GetWindowList(std::vector<WindowEntry>& windows, team_id excludeTeam)
 		return status;
 	for (int32 i = 0; i < count; i++) {
 		WindowEntry entry;
-		if (FillEntry(tokens[i], entry, true) && entry.team != excludeTeam)
+		if (!FillEntry(tokens[i], entry, true))
+			continue;
+		bool excluded = false;
+		for (int j = 0; j < excludeCount; j++) {
+			if (exclude[j] >= 0 && entry.team == exclude[j])
+				excluded = true;
+		}
+		if (!excluded)
 			windows.push_back(entry);
 	}
 	free(tokens);
 	return B_OK;
+}
+
+
+status_t
+GetWindowList(std::vector<WindowEntry>& windows, team_id excludeTeam)
+{
+	return CollectWindows(windows, &excludeTeam, 1);
+}
+
+
+status_t
+GetListedWindows(std::vector<WindowEntry>& windows)
+{
+	// TeamFor() fails (a negative error) when the app isn't running; such
+	// entries exclude nothing.
+	team_id exclude[2] = {
+		be_roster->TeamFor(kDeskbarSignature),
+		be_roster->TeamFor(kAppSignature),
+	};
+	return CollectWindows(windows, exclude, 2);
 }
 
 

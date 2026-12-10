@@ -274,7 +274,7 @@ PowerSnipReplicant::_BuildMenu()
 
 	BMenu* windows = new BMenu("Capture window from list");
 	std::vector<WindowEntry> list;
-	GetWindowList(list);
+	GetListedWindows(list);
 	for (const WindowEntry& entry : list) {
 		BMessage* message = Command(kMsgCaptureWindow);
 		message->AddInt32(kFieldToken, entry.token);

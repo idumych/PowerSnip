@@ -37,6 +37,12 @@ struct WindowEntry {
 status_t GetWindowList(std::vector<WindowEntry>& windows,
 	team_id excludeTeam = -1);
 
+// The windows "Capture window from list" offers: GetWindowList() without
+// Deskbar's windows and PowerSnip's own (overlay, editors, preferences,
+// alerts), told apart by their teams. Works from any team, including
+// Deskbar's, where the tray item builds the menu.
+status_t GetListedWindows(std::vector<WindowEntry>& windows);
+
 // One window by token (any workspace).
 status_t GetWindow(int32 token, WindowEntry& entry);
 
