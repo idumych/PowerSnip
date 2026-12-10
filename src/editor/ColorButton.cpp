@@ -271,6 +271,17 @@ ColorButton::MouseDown(BPoint where)
 
 
 void
+ColorButton::KeyDown(const char* bytes, int32 numBytes)
+{
+	if (numBytes == 1 && (bytes[0] == B_SPACE || bytes[0] == B_ENTER)) {
+		MouseDown(B_ORIGIN);
+		return;
+	}
+	BControl::KeyDown(bytes, numBytes);
+}
+
+
+void
 ColorButton::MessageReceived(BMessage* message)
 {
 	if (message->what == kMsgColorPicked) {

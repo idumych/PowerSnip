@@ -164,7 +164,7 @@ CanvasView::SetTool(int32 tool)
 	if (fTool == kToolCrop && tool != kToolCrop)
 		CancelCrop();
 	fTool = tool;
-	if (tool != kToolSelect && tool != kToolCrop) {
+	if (tool != kToolSelect) {
 		fDocument->ClearSelection();
 		_Notify(kMsgEditorSelectionChanged);
 	}

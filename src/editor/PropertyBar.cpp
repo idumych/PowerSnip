@@ -20,6 +20,8 @@
 
 #include <stdlib.h>
 
+#include <algorithm>
+
 #include "ColorButton.h"
 #include "EditorDefs.h"
 
@@ -54,6 +56,13 @@ PropertyBar::PropertyBar()
 	fKind(-1)
 {
 	GroupLayout()->SetInsets(B_USE_SMALL_SPACING, 2, B_USE_SMALL_SPACING, 2);
+	// the same height for every tool, so the canvas doesn't jump
+	BTextControl text("text", "Size", "0", NULL);
+	BMenuField menu("menu", "Mode", new BPopUpMenu("Pixelate"));
+	float height = std::max(text.PreferredSize().height,
+		menu.PreferredSize().height) + 4;
+	SetExplicitMinSize(BSize(B_SIZE_UNSET, height));
+	SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, height));
 	_Clear();
 }
 
@@ -138,7 +147,11 @@ PropertyBar::_AddMenu(const char* label, int32 property,
 		menu->AddItem(item);
 	}
 	BMenuField* field = new BMenuField(label, label, menu);
-	field->SetExplicitMaxSize(field->PreferredSize());
+	float widest = 0;
+	for (int32 i = 0; i < count; i++)
+		widest = std::max(widest, field->StringWidth(items[i]));
+	field->SetExplicitMaxSize(BSize(field->StringWidth(label) + widest
+		+ be_control_look->DefaultLabelSpacing() + 40, B_SIZE_UNSET));
 	AddChild(field);
 	return field;
 }

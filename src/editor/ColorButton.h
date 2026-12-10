@@ -24,6 +24,7 @@ public:
 
 	virtual	void				Draw(BRect updateRect);
 	virtual	void				MouseDown(BPoint where);
+	virtual	void				KeyDown(const char* bytes, int32 numBytes);
 	virtual	void				MessageReceived(BMessage* message);
 	virtual	void				GetPreferredSize(float* width, float* height);
 	virtual	BSize				MinSize();
