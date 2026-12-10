@@ -61,7 +61,8 @@ PropertyBar::PropertyBar()
 	BMenuField menu("menu", "Mode", new BPopUpMenu("Pixelate"));
 	float height = std::max(text.PreferredSize().height,
 		menu.PreferredSize().height) + 4;
-	SetExplicitMinSize(BSize(B_SIZE_UNSET, height));
+	// narrow windows clip the bar rather than being forced wider
+	SetExplicitMinSize(BSize(200, height));
 	SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, height));
 	_Clear();
 }

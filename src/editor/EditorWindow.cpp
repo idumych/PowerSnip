@@ -445,6 +445,7 @@ void
 EditorWindow::_Init()
 {
 	fCanvas = new CanvasView(&fDocument);
+	fCanvas->SetExplicitMinSize(BSize(120, 120));
 	fScroller = new BScrollView("scroller", fCanvas, 0, true, true,
 		B_NO_BORDER);
 	fPropertyBar = new PropertyBar();
