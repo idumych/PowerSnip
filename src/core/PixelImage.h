@@ -105,6 +105,10 @@ void	HighlightMultiply(const PixelBuffer& buffer, const Rect& area,
 //!	Scales everything outside \a area to \a brightness percent.
 void	DimOutside(const PixelBuffer& buffer, const Rect& area,
 			int brightness);
+//!	Greenshot's area highlight: everything outside \a area blurred by
+//	\a blurRadius (0: not blurred) and dimmed to \a brightness percent.
+void	HighlightArea(const PixelBuffer& buffer, const Rect& area,
+			int brightness, int blurRadius);
 void	GrayscaleOutside(const PixelBuffer& buffer, const Rect& area);
 //!	Enlarges the centre of \a area by \a factor to fill the area.
 void	Magnify(const PixelBuffer& buffer, const Rect& area, int factor);

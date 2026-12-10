@@ -266,8 +266,10 @@ PropertyBar::_Build(int32 kind, int32 type, int32 mode)
 			fMode = _AddMenu("Mode", kPropHighlightMode, kHighlightNames, 4);
 			if (mode == psnip::kHighlightText)
 				fFillColor = addColor("Highlight color", kPropFillColor, false);
-			else if (mode == psnip::kHighlightArea)
+			else if (mode == psnip::kHighlightArea) {
+				fBlurRadius = _AddNumber("Blur radius", kPropBlurRadius);
 				fBrightness = _AddNumber("Brightness", kPropBrightness);
+			}
 			else if (mode == psnip::kHighlightMagnify)
 				fMagnification = _AddNumber("Magnification",
 					kPropMagnification);

@@ -535,6 +535,30 @@ DimOutside(const PixelBuffer& buffer, const Rect& area, int brightness)
 
 
 void
+HighlightArea(const PixelBuffer& buffer, const Rect& area, int brightness,
+	int blurRadius)
+{
+	int x0, y0, x1, y1;
+	bool inside = ClipArea(buffer, area, x0, y0, x1, y1);
+	std::vector<uint32_t> kept;
+	if (inside) {
+		for (int y = y0; y < y1; y++)
+			kept.insert(kept.end(), &buffer.At(x0, y), &buffer.At(x0, y) + (x1 - x0));
+	}
+	if (blurRadius > 0) {
+		BoxBlur(buffer, Rect(0, 0, buffer.width, buffer.height),
+			blurRadius);
+	}
+	DimOutside(buffer, area, brightness);
+	if (inside) {
+		size_t i = 0;
+		for (int y = y0; y < y1; y++, i += x1 - x0)
+			memcpy(&buffer.At(x0, y), &kept[i], (x1 - x0) * sizeof(uint32_t));
+	}
+}
+
+
+void
 GrayscaleOutside(const PixelBuffer& buffer, const Rect& area)
 {
 	int x0, y0, x1, y1;

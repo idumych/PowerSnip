@@ -208,9 +208,11 @@ SetProperty(Element& e, int32 property, int32 value, uint32 color,
 			e.pixelSize = std::max<int32>(2, std::min<int32>(value, 200));
 			return true;
 		case kPropBlurRadius:
-			if (e.type != psnip::kObfuscate)
+			if (!e.IsFilter())
 				return false;
-			e.blurRadius = std::max<int32>(1, std::min<int32>(value, 100));
+			// area highlights may have no blur at all
+			e.blurRadius = std::max<int32>(e.type == psnip::kHighlight ? 0 : 1,
+				std::min<int32>(value, 100));
 			return true;
 		case kPropBrightness:
 			if (e.type != psnip::kHighlight)

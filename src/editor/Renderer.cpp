@@ -313,7 +313,8 @@ ApplyFilter(BBitmap* canvas, const Element& element)
 		case psnip::kHighlight:
 			switch (element.mode) {
 				case psnip::kHighlightArea:
-					psnip::DimOutside(buffer, area, element.brightness);
+					psnip::HighlightArea(buffer, area, element.brightness,
+						element.blurRadius);
 					break;
 				case psnip::kHighlightGrayscale:
 					psnip::GrayscaleOutside(buffer, area);

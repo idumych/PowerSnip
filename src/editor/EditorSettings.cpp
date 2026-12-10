@@ -70,6 +70,9 @@ EditorSettings::EditorSettings()
 				e.lineWidth = 0;
 				e.shadow = false;
 				e.mode = psnip::kHighlightText;
+				// Greenshot's area highlight defaults
+				e.blurRadius = 2;
+				e.brightness = 85;
 				break;
 			case kToolObfuscate:
 				e.lineWidth = 0;

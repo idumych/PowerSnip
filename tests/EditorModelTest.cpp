@@ -347,6 +347,12 @@ TEST(EditorImageOperations)
 	DimOutside(dimmed.Buffer(), Rect(1, 1, 3, 3), 50);
 	CHECK(dimmed.Pixel(0, 0) == 0xff646464 && dimmed.Pixel(1, 1) == 0xffc8c8c8);
 
+	PixelImage spot = Pattern(20, 20);
+	PixelImage original = spot;
+	HighlightArea(spot.Buffer(), Rect(5, 5, 10, 10), 50, 2);
+	CHECK(spot.Pixel(7, 7) == original.Pixel(7, 7));
+	CHECK(spot.Pixel(15, 15) != original.Pixel(15, 15));
+
 	PixelImage colour(4, 4, 0xffff0000);
 	GrayscaleOutside(colour.Buffer(), Rect(1, 1, 3, 3));
 	CHECK(colour.Pixel(1, 1) == 0xffff0000);
