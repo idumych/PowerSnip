@@ -1,0 +1,3 @@
+PowerSnip captures a region, a window or the whole screen and sends it where you choose: a file, the clipboard, the printer, another app or its own image editor for annotations. It sits in the Deskbar, and the Print Screen key starts a capture from anywhere.
+
+Inspired by Greenshot's workflow, written from scratch for Haiku and Renku OS; not affiliated with Greenshot.

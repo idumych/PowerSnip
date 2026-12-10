@@ -1,0 +1,21 @@
+// Copyright 2026, Ian Dumych, idumych@gmail.com.
+// SPDX-License-Identifier: MIT
+// The Makefile appends data/icon.rdef (the vector icon) to this file.
+
+resource app_signature "application/x-vnd.idumych-PowerSnip";
+
+resource app_flags B_SINGLE_LAUNCH;
+
+resource app_version {
+	major  = 0,
+	middle = 1,
+	minor  = 0,
+	variety = B_APPV_DEVELOPMENT,
+	internal = 0,
+	short_info = "PowerSnip",
+	long_info = "PowerSnip 0.1.0, a screenshot tool. Copyright 2026, Ian Dumych. MIT licence."
+};
+
+resource file_types message {
+	"types" = "image"
+};
