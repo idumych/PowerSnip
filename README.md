@@ -1,6 +1,8 @@
 <!-- Copyright 2026, Ian Dumych, idumych@gmail.com. SPDX-License-Identifier: MIT -->
 # PowerSnip
 
+![PowerSnip: snip the screen, mark it up. Screenshots of its preferences, Deskbar menu, region selection with the magnifier, and the image editor with annotations and pixelated text](docs/hero.png)
+
 **Snip part of the screen and mark it up**, natively on
 [Renku OS](https://github.com/RenkuOS/Source) and Haiku.
 
@@ -71,17 +73,36 @@ once in the preferences:
 - Zoom from 5% to 1600%. Save as PNG, JPEG, WebP or BMP, or keep it
   editable as a `.powersnip` document. Copy to the clipboard, or print.
 
+## Screenshots
+
+All taken on Renku OS in a VM.
+
+| | |
+|---|---|
+| ![The Deskbar menu: capture region, last region, window, full screen, window from list, open image, quick preferences](docs/screenshots/tray-menu.png) | ![Selecting a region on the frozen screen, with the size readout and the magnifier](docs/screenshots/region-select.png) |
+| **The Deskbar menu**, with the Print Screen shortcuts | **Selecting a region** on the frozen screen, with the magnifier |
+| ![The menu after a capture: save as, save directly, open in the editor, copy, print, open in another app](docs/screenshots/after-capture-menu.png) | ![The preferences window: output folder, file-name pattern, format, capture options, Print Screen key](docs/screenshots/preferences.png) |
+| **After a capture**: where the picture goes | **Preferences** |
+| ![The editor: numbered steps, a red box, an arrow and a speech bubble on a screenshot](docs/screenshots/editor-annotations.png) | ![The editor's highlight tools: a text marker and the area highlight dimming and blurring everything else](docs/screenshots/editor-highlight.png) |
+| **Marking it up**: steps, boxes, arrows, speech bubbles | **Highlighting** a line and an area |
+| ![The editor hiding text with pixelate and blur](docs/screenshots/editor-obfuscate.png) | ![The text tool's property bar: font, size, style, alignment, colours, border, shadow](docs/screenshots/editor-tools.png) |
+| **Hiding secrets** with pixelate and blur | **The property bar** of the text tool |
+
 ## Status
 
 | Part | State |
 |---|---|
 | Portable core: settings, file-name patterns, region maths, undo, the editor's document model and `.powersnip` format | Done. 25 unit tests pass on the host (`make test`), also under ASan and UBSan |
-| Image editor | Works on Renku: every tool, undo, the picture operations, saving and the clipboard tested in a VM, saved files checked pixel by pixel. Printing and dropping files on the window not tested yet. On the `editor` branch until the capture side is merged |
-| Deskbar icon and its menu | In progress |
-| Print Screen keys (an input_server filter, `src/filter/`) | In progress |
-| Region, window, full-screen and last-region capture | In progress |
-| After-capture destinations | In progress |
-| Preferences window | In progress |
+| Image editor | Works on Renku: every tool, undo, the picture operations, saving and the clipboard tested in a VM, saved files checked pixel by pixel. Printing and dropping files on the window not tested yet |
+| Deskbar icon and its menu | Works on Renku: left click captures a region; the menu, window list and quick preferences work |
+| Print Screen keys (an input_server filter, `src/filter/`) | Works on Renku: PrtScr opens PowerSnip, not the system Screenshot; with the setting off, PrtScr goes back to Screenshot |
+| Region capture | Works on Renku: a saved region matches the screen pixel for pixel |
+| Active-window and full-screen capture | Work on Renku |
+| Last region, window from the list, window snapping | Being tested |
+| After-capture destinations | Save directly and Copy to clipboard tested; the others being tested |
+| Preferences window | Works on Renku: changes apply at once and are saved |
+| Capture straight into the editor | Being tested now that the two halves are merged |
+| `.hpkg` package | Next |
 | Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
 
 **Where the editor differs from Greenshot's**, for now: effects use fixed

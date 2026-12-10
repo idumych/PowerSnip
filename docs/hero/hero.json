@@ -1,0 +1,91 @@
+{
+  "name": "PowerSnip",
+  "title": [
+    "Snip the screen,",
+    "mark it up."
+  ],
+  "subtitle": [
+    "A native screenshot tool and image editor",
+    "for Renku OS and Haiku."
+  ],
+  "chips": [
+    [
+      "Renku OS",
+      "x86_64"
+    ],
+    [
+      "Haiku",
+      "R1/beta6"
+    ],
+    [
+      "BeAPI",
+      "native"
+    ],
+    [
+      "MIT",
+      "clean-room"
+    ]
+  ],
+  "footer": "PrtScr  ·  region, window, screen  ·  annotate",
+  "style": "beos",
+  "cards": [
+    {
+      "path": "../screenshots/preferences.png",
+      "caption": "Preferences",
+      "crop": [
+        450,
+        60,
+        970,
+        730
+      ],
+      "x": 596,
+      "y": 36,
+      "width": 230,
+      "angle": -3
+    },
+    {
+      "path": "../screenshots/tray-menu.png",
+      "caption": "Deskbar menu",
+      "crop": [
+        1020,
+        0,
+        1280,
+        250
+      ],
+      "x": 1010,
+      "y": 26,
+      "width": 250,
+      "angle": 4
+    },
+    {
+      "path": "../screenshots/region-select.png",
+      "caption": "Select a region",
+      "crop": [
+        0,
+        0,
+        520,
+        460
+      ],
+      "x": 596,
+      "y": 348,
+      "width": 250,
+      "angle": 3
+    },
+    {
+      "path": "../screenshots/editor-obfuscate.png",
+      "caption": "Hide secrets",
+      "x": 985,
+      "y": 456,
+      "width": 280,
+      "angle": -3
+    },
+    {
+      "path": "../screenshots/editor-annotations.png",
+      "caption": "Mark it up",
+      "x": 770,
+      "y": 150,
+      "width": 400,
+      "angle": 1
+    }
+  ]
+}
