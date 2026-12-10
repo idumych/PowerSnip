@@ -57,27 +57,38 @@ once in the preferences:
 - **Words:** text boxes and speech bubbles, with font, size, style,
   alignment and colours.
 - **Steps:** numbered counters that renumber themselves when one is removed.
-- **Highlight:** a text marker, or everything outside an area dimmed, greyed
-  or magnified.
+- **Highlight:** a text marker, or everything outside an area dimmed and
+  blurred, greyed or magnified.
 - **Obfuscate:** pixelate or blur passwords, names and faces.
-- **Crop** the picture.
+- **The picture itself:** crop, cut out a horizontal or vertical strip,
+  auto crop, resize, rotate and flip. Add a border, a drop shadow or torn
+  edges, or make it grey or inverted.
 - Every object stays editable: select, move, resize, recolour, reorder or
   delete it at any time. Undo and redo everything.
-- Zoom. Save the picture flattened (PNG, JPEG…), or keep it editable as a
-  `.powersnip` document.
+- One-key tools, as in Greenshot: R rectangle, E ellipse, L line, A arrow,
+  F freehand, T text, S speech bubble, I step counter, H highlight,
+  O obfuscate, C crop, Esc back to selecting. Arrow keys nudge.
+- Zoom from 5% to 1600%. Save as PNG, JPEG, WebP or BMP, or keep it
+  editable as a `.powersnip` document. Copy to the clipboard, or print.
 
 ## Status
 
 | Part | State |
 |---|---|
 | Portable core: settings, file-name patterns, region maths, undo, the editor's document model and `.powersnip` format | Done. 25 unit tests pass on the host (`make test`), also under ASan and UBSan |
-| Editor window, canvas, tools and property bar | Written; passes the Haiku type check; not yet run on Renku |
+| Image editor | Works on Renku: every tool, undo, the picture operations, saving and the clipboard tested in a VM, saved files checked pixel by pixel. Printing and dropping files on the window not tested yet. On the `editor` branch until the capture side is merged |
 | Deskbar icon and its menu | In progress |
 | Print Screen keys (an input_server filter, `src/filter/`) | In progress |
 | Region, window, full-screen and last-region capture | In progress |
 | After-capture destinations | In progress |
 | Preferences window | In progress |
 | Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
+
+**Where the editor differs from Greenshot's**, for now: effects use fixed
+settings (Greenshot asks in a dialog) and change only the picture, not the
+objects on it; pasting an image opens it in a new editor window instead of
+adding it as an object; and saving takes the format from the file name's
+extension.
 
 ## Platforms
 
