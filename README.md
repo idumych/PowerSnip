@@ -1,63 +1,113 @@
 <!-- Copyright 2026, Ian Dumych, idumych@gmail.com. SPDX-License-Identifier: MIT -->
 # PowerSnip
 
-A screenshot tool for [Renku OS](https://github.com/RenkuOS/Source) and Haiku,
-written against the native BeAPI. Capture a region, a window or the whole
-screen, then save it, copy it, print it, open it in another app, or annotate
-it in PowerSnip's own editor.
+**Snip part of the screen and mark it up**, natively on
+[Renku OS](https://github.com/RenkuOS/Source) and Haiku.
 
-PowerSnip follows the workflow of [Greenshot](https://getgreenshot.org/)
-(a Windows screenshot tool): a tray icon, Print Screen hotkeys, a frozen
-screen to select on with a magnifier, and a menu of destinations after each
-capture. It is a **clean-room reimplementation**: written from scratch from
+PowerSnip is a screenshot tool written against the BeAPI. You capture a region,
+a window or the whole screen from a Deskbar icon or the Print Screen key. Then
+you choose what happens to the picture: save it, copy it, print it, open it in
+another app, or mark it up in PowerSnip's own editor with arrows, text, numbered
+steps, highlights and pixelated secrets.
+
+> **Work in progress.** The first version is being written now. See [Status](#status)
+> for what already works; there is no release yet.
+
+## Where it comes from
+
+PowerSnip follows the workflow of [Greenshot](https://getgreenshot.org/), the
+Windows screenshot tool:
+
+- a tray icon and Print Screen hotkeys;
+- a frozen screen to select on, with a magnifier;
+- a menu of destinations after each capture;
+- an editor for annotating.
+
+It is a **clean-room reimplementation**: written from scratch, in C++, from
 Greenshot's documented behaviour and screenshots, with none of its code or
 artwork. PowerSnip is **not affiliated with or endorsed by the Greenshot
-project**.
+project**. It looks and behaves like a Haiku app, following the
+[Haiku Human Interface Guidelines](https://www.haiku-os.org/community/getting-involved/designing/).
+
+## Features
+
+What the first version does. [Status](#status) says which parts work already.
+
+**Capturing**
+- **A region:** drag a rectangle on a frozen picture of the screen, with a
+  magnifier and a pixel readout. Or click a window to take just that window.
+  Arrow keys move one pixel (Ctrl: ten). Enter or Space captures, Esc cancels.
+- **The active window**, or one picked from a list, with or without its frame.
+- **The whole screen**, or **the last region again**.
+- An optional delay, and the mouse pointer in the picture or not.
+
+**After each capture**, a menu at the pointer, or the destination you chose
+once in the preferences:
+- Save as…, or save straight away with a file-name pattern such as
+  `${YYYY}-${MM}-${DD} ${hh}_${mm}_${ss}`. PNG, JPEG and any other format
+  the system's Translation Kit can write.
+- Open in the editor.
+- Copy to the clipboard.
+- Print.
+- Open in another app: any app that handles images.
+
+**The editor**
+- **Shapes:** rectangle, ellipse, line, arrow (a head at either end, both or
+  none), freehand.
+- **Words:** text boxes and speech bubbles, with font, size, style,
+  alignment and colours.
+- **Steps:** numbered counters that renumber themselves when one is removed.
+- **Highlight:** a text marker, or everything outside an area dimmed, greyed
+  or magnified.
+- **Obfuscate:** pixelate or blur passwords, names and faces.
+- **Crop** the picture.
+- Every object stays editable: select, move, resize, recolour, reorder or
+  delete it at any time. Undo and redo everything.
+- Zoom. Save the picture flattened (PNG, JPEG…), or keep it editable as a
+  `.powersnip` document.
 
 ## Status
 
-| Component | State |
+| Part | State |
 |---|---|
-| Portable core (`src/core/`: settings, file-name patterns, region maths, undo stack) | Working; unit tests on the host (`make test`) |
-| Deskbar item and its menu | In progress |
-| Print Screen hotkeys (input_server filter, `src/filter/`) | In progress |
-| Region capture (frozen screen, magnifier, window snapping) | In progress |
-| Window capture (active window, from a list) | In progress |
-| Full-screen and last-region capture | In progress |
-| After-capture destinations (save, clipboard, print, other apps) | In progress |
+| Portable core: settings, file-name patterns, region maths, undo, the editor's document model and `.powersnip` format | Done. 25 unit tests pass on the host (`make test`), also under ASan and UBSan |
+| Editor window, canvas, tools and property bar | Written; passes the Haiku type check; not yet run on Renku |
+| Deskbar icon and its menu | In progress |
+| Print Screen keys (an input_server filter, `src/filter/`) | In progress |
+| Region, window, full-screen and last-region capture | In progress |
+| After-capture destinations | In progress |
 | Preferences window | In progress |
-| Image editor (`src/editor/`) | Stub: shows the capture; being written |
-| Upload plug-ins | Not planned for the first version |
+| Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
 
 ## Platforms
 
 | Platform | State |
 |---|---|
-| Renku OS x86_64 | Target; tested in a VM |
-| Haiku R1/beta6 x86_64 | Target (same `.hpkg`) |
-| VitruvianOS, Linux (Cosmoe) | Later. Capturing needs a backend per system (grabbing the screen, the window list, a global hotkey); the editor and `src/core/` are portable already. |
+| Renku OS x86_64 | The target; tested in a VM as it's built |
+| Haiku R1/beta6 x86_64 | Target, with the same `.hpkg` |
+| VitruvianOS, Linux (through Hokku) | Later. Capturing needs its own code on each system: grabbing the screen, listing windows, a global hotkey. The editor and `src/core/` are portable already. |
 
 ## Using it
 
-- Click the PowerSnip icon in the Deskbar's tray to capture a region; its
-  menu (secondary click) has every other command.
-- **Print Screen** keys, once the input_server filter is loaded (it loads
-  when input_server starts: restart it once after installing, from
-  Preferences → Keyboard, or log out and back in):
+- Click the PowerSnip icon in the Deskbar's tray to capture a region. Its menu
+  (secondary click) has every other command.
+- **Print Screen keys.** PowerSnip installs an input_server filter for them. It
+  loads when input_server starts, so after installing, restart input_server once
+  (or log out and back in).
 
   | Keys | Capture |
   |---|---|
-  | PrtScr | Region (select on a frozen picture of the screen) |
+  | PrtScr | A region |
   | Alt+PrtScr | The active window |
   | Ctrl+PrtScr | The whole screen |
   | Shift+PrtScr | The last region again |
 
-  While PowerSnip has the key, the system's Screenshot doesn't open on
+  While PowerSnip has the key, the system's own Screenshot app doesn't open on
   PrtScr. Turn "Use the Print Screen key" off in the preferences to give it
   back.
-- Selecting a region: drag a rectangle, or click to take the window under
-  the pointer. Arrow keys move one pixel (Ctrl: ten), Enter or Space
-  captures, Esc cancels.
+- From a Terminal: `PowerSnip --region`, `--window`, `--screen`,
+  `--last-region`, `--clipboard`, or `--edit FILE…` to open pictures in the
+  editor.
 
 ## Building
 
@@ -67,17 +117,23 @@ On Haiku or Renku, with `gcc`, `make` and `haiku_devel` installed:
     make test       # unit tests of the portable core (any OS)
     make hpkg       # powersnip-<version>-<revision>-x86_64.hpkg
 
-On a Linux host, `make test` runs the core tests and
-`sh tools/haiku-typecheck.sh` checks the BeAPI sources against Haiku's
-headers.
+On a Linux host, `make test` runs the core tests, and
+`sh tools/haiku-typecheck.sh` checks the BeAPI sources against Haiku's headers.
 
-`make install` copies the app to `~/config/non-packaged/apps` and the filter
-to `~/config/non-packaged/add-ons/input_server/filters`.
+`make install` copies the app to `~/config/non-packaged/apps` and the filter to
+`~/config/non-packaged/add-ons/input_server/filters`.
 
-## Design
+## How it's built
 
-[docs/design.md](docs/design.md): the components, the messages between
-them, and how the editor gets a capture.
+[docs/design.md](docs/design.md) describes the parts, the messages between them,
+and how a capture reaches the editor. In short:
+
+- The Deskbar icon and the input_server filter never capture anything
+  themselves. They send commands to the PowerSnip app, which starts on demand.
+  So a crash in capture code can't take the Deskbar or input_server down.
+- `src/core/` is plain C++ with no BeAPI headers, unit-tested on any host. It
+  holds the logic: settings, file names, geometry, undo, and the editor's
+  document model.
 
 ## Licence
 
