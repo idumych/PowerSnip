@@ -11,6 +11,9 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
+    # the V\OS port branch, until deb.yml is on main (workflow_dispatch
+    # only sees workflows on the default branch)
+    branches: ['vos']
 
 permissions:
   contents: write
