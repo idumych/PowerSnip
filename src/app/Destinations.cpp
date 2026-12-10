@@ -177,9 +177,9 @@ bool
 ClipboardFits(size_t bytes)
 {
 #ifdef APP_VOS
-	return bytes <= 32 * 1024;
-		// below BMessage's 40 KB pass-by-area limit, with room for the
-		// clipboard message's own fields
+	return bytes <= 38 * 1024;
+		// below BMessage's 40 KB pass-by-area limit (10 pages), with room
+		// for the upload message's own fields; 39000 bytes measured safe
 #else
 	(void)bytes;
 	return true;

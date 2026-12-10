@@ -11,6 +11,7 @@
 #include <Directory.h>
 #include <Entry.h>
 #include <FilePanel.h>
+#include <Invoker.h>
 #include <FindDirectory.h>
 #include <MenuItem.h>
 #include <MessageRunner.h>
@@ -188,6 +189,9 @@ PowerSnipApp::MessageReceived(BMessage* message)
 			message->FindInt32(kFieldCaptureId, &id);
 			message->FindInt32(kFieldDestination, &destination);
 			message->FindString(kFieldSignature, &signature);
+			if (message->GetInt32("which", 1) == 0)
+				destination = kDestClose;
+					// Cancel in the too-large-for-the-clipboard alert
 			_Deliver(id, destination, signature);
 			break;
 		}
@@ -634,8 +638,18 @@ PowerSnipApp::_Deliver(int32 id, int32 destination, const char* signature)
 			if (status == B_OK)
 				_Notify("Copied", "The capture is on the clipboard.");
 			else if (status == B_BUFFER_OVERFLOW) {
-				_Notify("Too large for the clipboard",
-					"Only small images fit on this system's clipboard.");
+				// V\OS: offer to save it instead; the capture waits
+				BAlert* alert = new BAlert("Too large for the clipboard",
+					"This capture is too large for the clipboard on this "
+					"system, which only holds small images. Save it instead.",
+					"Cancel", "Save as" B_UTF8_ELLIPSIS, NULL,
+					B_WIDTH_AS_USUAL, B_WARNING_ALERT);
+				alert->SetShortcut(0, B_ESCAPE);
+				BMessage* answer = new BMessage(kMsgDestination);
+				answer->AddInt32(kFieldCaptureId, id);
+				answer->AddInt32(kFieldDestination, kDestSaveAs);
+				alert->Go(new BInvoker(answer, be_app_messenger));
+				keep = true;
 			}
 			break;
 		}
