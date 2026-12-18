@@ -17,7 +17,7 @@ steps, highlights and pixelated secrets.
 > and VitruvianOS (amd64, arm64).
 > On Renku and Haiku: `pkgman install ./powersnip-0.1.1-1-x86_64.hpkg`, then restart input_server once
 > (PowerSnip's Preferences has a button) so the Print Screen keys work.
-> On VitruvianOS: `sudo apt install ./powersnip_0.1.1-1_amd64.deb` (or `_arm64.deb`).
+> On VitruvianOS: `sudo apt install ./powersnip_0.1.1-2_amd64.deb` (or `_arm64.deb`).
 > [Status](#status) says what has been tested.
 
 ## Where it comes from
@@ -159,7 +159,7 @@ extension.
 
 Install the package for your machine:
 
-    sudo apt install ./powersnip_0.1.1-1_amd64.deb    # or _arm64.deb
+    sudo apt install ./powersnip_0.1.1-2_amd64.deb    # or _arm64.deb
 
 The keyboard filter is active straight away, with no restart. Three things
 differ from Renku and Haiku:
