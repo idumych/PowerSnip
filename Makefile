@@ -147,9 +147,10 @@ $(RDEF): $(RSRC_DEPS)
 obj/src/filter/%.o: override CXXFLAGS += -fPIC
 # BInputServerFilter itself is in input_server, which exports it (on V\OS
 # too), so its symbols stay undefined here. The V\OS SDK's LDFLAGS report
-# undefined symbols in objects; input_server resolves these when it loads us.
+# undefined symbols in objects; input_server resolves these when it loads us,
+# and libbe's own come from the system (one --unresolved-symbols wins: all).
 ifeq ($(PLATFORM),VitruvianOS)
-  ADDON_LIBS := -lbe -lroot -Wl,--unresolved-symbols=ignore-in-object-files
+  ADDON_LIBS := -lbe -lroot -Wl,--unresolved-symbols=ignore-all
 else
   ADDON_LIBS := -lbe
 endif
