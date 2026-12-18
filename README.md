@@ -109,7 +109,7 @@ Taken on Renku OS in a VM, and the last two on VitruvianOS 0.6.3 (with the Power
 | After-capture destinations | Work on Renku: save as, save directly, clipboard, open in the editor, open in another app |
 | Preferences window | Works on Renku |
 | `.hpkg` package | Builds and installs on Renku; not yet tested on Haiku R1/beta6 |
-| `.deb` packages for VitruvianOS | Built in CI for amd64 and arm64, installed and tested on VitruvianOS 0.6.3 |
+| `.deb` packages for VitruvianOS | Built in CI for amd64 and arm64; 0.1.1-2 installed and run on VitruvianOS 0.7.0 (0.1.1-1 was tested on 0.6.3) |
 | Upload plug-ins (Imgur, Jira …) | Not planned for the first version |
 
 **Known limits:** printing hasn't been tested yet (no printer in the test
@@ -130,7 +130,7 @@ extension.
 |---|---|
 | Renku OS x86_64 | The target; tested in a VM as it's built |
 | Haiku R1/beta6 x86_64 | Target, with the same `.hpkg` |
-| VitruvianOS 0.6, amd64 and arm64 | Works, from `.deb` packages. Tested on 0.6.3: amd64 fully in QEMU/KVM; arm64 (emulated) for install, capture, Print Screen, the Deskbar menu and About. See [VitruvianOS](#on-vitruvianos) for the differences |
+| VitruvianOS 0.7, amd64 and arm64 | Works, from `.deb` packages. 0.1.1-2 on 0.7.0 (amd64) and 0.7.0+git264 (emulated arm64): install, launch, the input_server filter loads, quit. 0.1.1-1 tested on 0.6.3: amd64 fully in QEMU/KVM; arm64 (emulated) for install, capture, Print Screen, the Deskbar menu and About. See [VitruvianOS](#on-vitruvianos) for the differences |
 | Linux (through Hokku) | Later. Capturing needs its own code there: grabbing the screen, listing windows, a global hotkey. The editor and `src/core/` are portable already. |
 
 ## Using it
